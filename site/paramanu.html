@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para Você, Meu Amor 💘</title>
+  <meta name="description" content="Um site fofo para declarar meu amor" />
+  <style>
+    :root{
+      --bg1:#fff5f8;
+      --bg2:#fde7f1;
+      --txt:#4c2b36;
+      --muted:#8a5a6a;
+      --accent:#ff6fa9;
+      --accent-2:#ff9fbb;
+      --card:#ffffffcc;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial;
+      color:var(--txt);
+      background: radial-gradient(1200px 800px at 20% -10%, var(--bg2), transparent 60%),
+                  radial-gradient(1000px 600px at 120% 20%, #ffeef5, transparent 60%),
+                  linear-gradient(180deg, var(--bg1), #fff);
+      overflow-x:hidden;
+    }
+    header{
+      position:relative;
+      padding: 64px 20px 100px;
+      text-align:center;
+    }
+    .title{
+      font-size: clamp(34px, 5vw, 64px);
+      line-height:1.05;
+      margin:0 auto 12px;
+      max-width: 900px;
+    }
+    .subtitle{
+      font-size: clamp(16px, 2.4vw, 22px);
+      color:var(--muted);
+      margin: 0 auto;
+      max-width: 720px;
+    }
+    .heart-clouds{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+    .heart{ position:absolute; opacity:.7; filter: drop-shadow(0 8px 20px rgba(255,111,169,.35)); }
+    .heart svg{ display:block }
+    @keyframes floatUp{
+      0%{ transform: translateY(20px) scale(.9) rotate(0deg); opacity:0 }
+      15%{opacity:.85}
+      100%{ transform: translateY(-120vh) scale(1.05) rotate(10deg); opacity:0 }
+    }
+    .cta{ margin-top:28px; display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap; }
+    button, .btn{
+      appearance:none; border:0; cursor:pointer; color:white;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      padding: 14px 20px; border-radius: 999px; font-weight:700; font-size:16px;
+      box-shadow: 0 8px 20px rgba(255,111,169,.35);
+      transition: transform .1s ease, filter .2s ease;
+    }
+    button:hover, .btn:hover{ transform: translateY(-2px); filter: brightness(1.03) }
+    .ghost{ background: transparent; color: var(--accent); border:2px solid var(--accent-2); }
+    section{ padding: 28px 18px; }
+    .container{ max-width: 1000px; margin: 0 auto; }
+    .card{
+      background: var(--card); backdrop-filter: blur(6px);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 22px; 
+    }
+    h2{ margin: 0 0 12px; font-size: clamp(22px, 3vw, 30px) }
+    p{ margin: 8px 0 0; font-size: 18px }
+    .love-note{ font-size: clamp(18px, 2.2vw, 20px); line-height:1.7; }
+    .timeline{ display:grid; gap:14px; }
+    .moment{ display:flex; gap:14px; align-items:flex-start }
+    .dot{ width:16px; height:16px; border-radius:50%; background: var(--accent); margin-top:6px; flex:0 0 16px }
+    .moment .when{ font-weight:700 }
+
+    .grid {
+      display: flex;
+      gap: 12px;
+      overflow: hidden;
+      scroll-behavior: smooth;
+    }
+    .grid img {
+      flex: 0 0 calc(25% - 9px);
+      height: 220px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+    .scroll-btns {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    footer{ text-align:center; padding: 40px 16px 80px; color: var(--muted) }
+    .tiny{ font-size: 13px; color:#94677a }
+    dialog{ border:0; border-radius: 18px; padding:0; box-shadow: var(--shadow); max-width:720px; width: 92vw }
+    dialog::backdrop{ background: rgba(0,0,0,.25) }
+    .modal{ padding: 22px; background: linear-gradient(180deg, #fff, #fff7fb); border-radius: 18px; position:relative }
+    .modal h3{ margin:0 0 8px }
+    .modal p{ margin: 8px 0; font-size: 18px }
+    .x{ position:absolute; top:10px; right:10px; background:transparent; border:0; font-size:26px; color:#a05; cursor:pointer }
+    .pulse{ position: fixed; right: 14px; bottom: 14px; z-index: 5; animation: b 2.2s ease-in-out infinite; }
+    @keyframes b{ 0%,100%{ transform: scale(1) } 50%{ transform: scale(1.05) } }
+    .two-col{ display:grid; gap:14px; grid-template-columns: 1.3fr 1fr }
+    @media (max-width: 860px){ .two-col{ grid-template-columns: 1fr } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="title">Para você, <span id="nome">meu amor</span> 💖</h1>
+    <p class="subtitle">Criei este cantinho para dizer, de um jeitinho simples e fofo, o quanto você é especial pra mim. 🌷</p>
+    <div class="cta">
+      <button id="btnCarta">Abrir minha cartinha</button>
+      <button class="ghost" id="btnSurpresa">Soltar corações ✨</button>
+    </div>
+    <div class="heart-clouds" id="heartClouds" aria-hidden="true"></div>
+  </header>
+
+  <main class="container">
+    <section class="two-col">
+      <div class="card">
+        <h2>Cartinha do coração</h2>
+        <p class="love-note" id="textoLove">Desde que te conheci, meus dias ficaram mais leves e coloridos. Obrigado por cada risada, cada abraço e cada momento do seu lado. Eu te amo hoje, amanhã e sempre. 💌</p>
+        <div style="display:flex; gap:8px; margin-top:12px">
+          <button id="btnFrase">Gerar mais carinho 💬</button>
+          <button class="ghost" id="btnCopiar">Copiar cartinha</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Nosso contador de amor</h2>
+        <p>Estamos juntinhos há</p>
+        <h3 id="contador" style="margin:6px 0 0; font-size: clamp(26px, 4vw, 40px);">—</h3>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2>Nossa linha do tempo</h2>
+        <div class="timeline" id="timeline">
+          <div class="moment"><span class="dot"></span><div><div class="when">Primeiro encontro</div><div class="what">O frio na barriga, ansiedade e o medo que quase fez a gente desistir kkkkkkk. ✨</div></div></div>
+          <div class="moment"><span class="dot"></span><div><div class="when">Nosso primeiro abraço </div><div class="what">Uma das memórias que vou guardar com carinho é esse dia kkkkkkk</div></div></div>
+          <div class="moment"><span class="dot"></span><div><div class="when">Nosso primeiro "eu te amo"</div><div class="what">Nesse dia fiquei em choque kkkkk, quase chorei. Foi um momento inesquecível!</div></div></div>
+          <div class="moment"><span class="dot"></span><div><div class="when">Nosso primeiro beijo </div><div class="what">Tava nervoso, mas foi um dia incrível que vou lembrar pra sempre. ❤️</div></div></div>
+          <div class="moment"><span class="dot"></span><div><div class="when">Viagem para Caxambu </div><div class="what">Realização de um sonho com você, momentos que guardarei pra sempre. ✨</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2>Memórias</h2>
+        <div class="grid" id="galeria">
+          <img src="imagens/foto1.jpg" alt="Memória 1"/>
+          <img src="imagens/foto2.jpg" alt="Memória 2"/>
+          <img src="imagens/foto3.jpg" alt="Memória 3"/>
+          <img src="imagens/foto4.jpg" alt="Memória 4"/>
+          <img src="imagens/foto5.jpg" alt="Memória 5"/>
+          <img src="imagens/foto6.jpg" alt="Memória 6"/>
+          <img src="imagens/foto7.jpg" alt="Memória 7"/>
+          <img src="imagens/foto8.jpg" alt="Memória 8"/>
+          <img src="imagens/foto9.jpg" alt="Memória 9"/>
+          <img src="imagens/foto10.jpg" alt="Memória 10"/>
+          <img src="imagens/foto11.jpg" alt="Memória 11"/>
+          <img src="imagens/foto12.jpg" alt="Memória 12"/>
+          <img src="imagens/foto13.jpg" alt="Memória 13"/>
+          <img src="imagens/foto14.jpg" alt="Memória 14"/>
+          <img src="imagens/foto15.jpg" alt="Memória 15"/>
+          <img src="imagens/foto16.jpg" alt="Memória 16"/>
+          <img src="imagens/foto17.jpg" alt="Memória 17"/>
+          <img src="imagens/foto18.jpg" alt="Memória 18"/>
+        </div>
+        <div class="scroll-btns">
+          <button class="ghost" onclick="scrollGaleria(-1)">⬅</button>
+          <button class="ghost" onclick="scrollGaleria(1)">➡</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Com todo o meu amor, <span id="autor">Seu mômô</span> 💞</p>
+    <p class="tiny">Feito com carinho em <span id="ano"></span></p>
+  </footer>
+
+  <dialog id="cartaModal">
+    <div class="modal">
+      <button class="x" aria-label="fechar">×</button>
+      <h3>Minha cartinha para você 💌</h3>
+      <p>O dia que te mandei mensagem não imaginava que estaríamos como estamos hoje...</p>
+      <p>Sempre seu, com todo amor. — <span id="assinatura">Seu mômô</span></p>
+    </div>
+  </dialog>
+
+  <a class="btn pulse" id="btnTopo" href="#topo" title="Toque para mais amor">❤️</a>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const nomeDaPessoa = "Emanuelle";
+      const seuNome = "Seu mômô";
+      const dataInicial = "2025-02-15";
+
+      document.getElementById('nome').textContent = nomeDaPessoa;
+      document.getElementById('autor').textContent = seuNome;
+      document.getElementById('assinatura').textContent = seuNome;
+      document.getElementById('ano').textContent = new Date().getFullYear();
+
+      function atualizarContador(){
+        const inicio = new Date(dataInicial+"T00:00:00");
+        const agora = new Date();
+        const diff = Math.max(0, agora - inicio);
+        const dias = Math.floor(diff / (1000*60*60*24));
+        const anos = Math.floor(dias/365.25);
+        const meses = Math.floor((dias % 365.25)/30.437);
+        const diasRest = Math.floor(dias - anos*365.25 - meses*30.437);
+        const partes = [];
+        if(anos>0) partes.push(`${anos} ${anos===1? 'ano':'anos'}`);
+        if(meses>0) partes.push(`${meses} ${meses===1? 'mês':'meses'}`);
+        partes.push(`${diasRest} ${diasRest===1? 'dia':'dias'}`);
+        document.getElementById('contador').textContent = partes.join(", ");
+      }
+      atualizarContador();
+      setInterval(atualizarContador, 60*1000);
+
+      const frases = [
+        "Você tem o sorriso que eu mais gosto no mundo.",
+        "Com você, até o silêncio é confortável.",
+        "Eu te amo do jeitinho que você é.",
+        "Obrigada por transformar dias comuns em dias especiais.",
+        "Meu lugar favorito é ao seu lado.",
+        "Seu abraço é meu ponto de paz.",
+        "Você é meu sonho preferido vivendo acordado."
+      ];
+      document.getElementById('btnFrase').addEventListener('click', ()=>{
+        const i = Math.floor(Math.random()*frases.length);
+        const p = document.getElementById('textoLove');
+        p.textContent = frases[i] + ' 💖';
+        p.animate([{opacity:.6},{opacity:1}],{duration:250});
+      });
+
+      document.getElementById('btnCopiar').addEventListener('click', async ()=>{
+        const txt = document.getElementById('textoLove').textContent;
+        try { await navigator.clipboard.writeText(txt); alert('Cartinha copiada! 🥰'); }
+        catch { alert('Não consegui copiar. Mas você pode selecionar e copiar manualmente.'); }
+      });
+
+      const modal = document.getElementById('cartaModal');
+      document.getElementById('btnCarta').addEventListener('click', ()=> modal.showModal());
+      modal.querySelector('.x').addEventListener('click', ()=> modal.close());
+
+      const clouds = document.getElementById('heartClouds');
+      const HEART_SVG = `<svg width="38" height="34" viewBox="0 0 38 34" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M27.8 0C24.5 0 21.9 1.6 19.9 4.2 17.9 1.6 15.3 0 12 0 5.4 0 0 5.4 0 12c0 13 19.9 22 19.9 22S39.8 25 39.8 12c0-6.6-5.4-12-12-12Z" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="40" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#ff6fa9"/><stop offset="1" stop-color="#ff9fbb"/></linearGradient></defs></svg>`;
+      function spawnHeart(){
+        const d=document.createElement('div'); d.className='heart'; d.innerHTML=HEART_SVG;
+        const size=28+Math.random()*30; d.style.left=Math.random()*100+'vw'; d.style.bottom='-60px'; d.style.width=size+'px';
+        d.style.animation=`floatUp ${7+Math.random()*6}s linear forwards`; clouds.appendChild(d); setTimeout(()=>d.remove(),13000);
+      }
+      let burst=setInterval(spawnHeart,1800);
+      document.getElementById('btnSurpresa').addEventListener('click', ()=>{ for(let i=0;i<16;i++) setTimeout(spawnHeart,i*120); });
+      document.getElementById('btnTopo').addEventListener('click',(e)=>{ e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); for(let i=0;i<8;i++) setTimeout(spawnHeart,i*140); });
+
+      const galeria=document.getElementById("galeria");
+      let indiceAtual=0;
+      const imagensPorTela=4;
+      const totalPaginas=Math.ceil(galeria.querySelectorAll("img").length/imagensPorTela);
+      window.scrollGaleria=(direcao)=>{ indiceAtual+=direcao; if(indiceAtual<0)indiceAtual=0; if(indiceAtual>=totalPaginas)indiceAtual=totalPaginas-1; const largura=galeria.clientWidth; galeria.scrollTo({ left:indiceAtual*largura, behavior:"smooth" }); };
+    });
+  </script>
+</body>
+</html>
